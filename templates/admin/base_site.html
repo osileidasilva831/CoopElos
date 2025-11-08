@@ -1,0 +1,25 @@
+{% extends "admin/base.html" %}
+{% load static %}
+
+{% block extrastyle %}
+{{ block.super }}
+<link rel="stylesheet" type="text/css" href="{% static 'admin/css/dark-mode/index.css' %}">
+{% endblock %}
+
+{% block extrahead %}
+{{ block.super }}
+<script>
+    function setTheme(themeName) {
+        document.documentElement.setAttribute('data-theme', themeName);
+        localStorage.setItem('theme', themeName);
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        // Forçar tema escuro
+        setTheme('dark');
+
+        // Adicionar classe para animações
+        document.body.classList.add('theme-transitions');
+    });
+</script>
+{% endblock %}

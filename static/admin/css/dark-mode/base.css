@@ -1,0 +1,107 @@
+/* Importa as variáveis do tema */
+@import 'variables.css';
+
+/* Reset geral para modo escuro */
+[data-theme="dark"] {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+}
+
+/* Layout base */
+[data-theme="dark"] #container,
+[data-theme="dark"] #main,
+[data-theme="dark"] #content,
+[data-theme="dark"] #content-main {
+    background: var(--bg-color);
+    color: var(--text-color);
+}
+
+/* Módulos e seções */
+[data-theme="dark"] .module {
+    background: var(--module-bg);
+    border: 1px solid var(--module-border);
+    border-radius: 6px;
+    margin-bottom: 20px;
+}
+
+[data-theme="dark"] .module h2 {
+    background: var(--module-header-bg);
+    color: var(--header-text);
+    border-bottom: 1px solid var(--module-border);
+    padding: 12px 15px;
+    margin: 0;
+    border-radius: 6px 6px 0 0;
+}
+
+/* Cabeçalho */
+[data-theme="dark"] #header {
+    background: var(--header-bg);
+    border-bottom: 1px solid var(--border-color);
+    box-shadow: var(--shadow-sm);
+}
+
+[data-theme="dark"] #branding h1, 
+[data-theme="dark"] #branding h1 a:link, 
+[data-theme="dark"] #branding h1 a:visited {
+    color: var(--text-color);
+}
+
+[data-theme="dark"] #user-tools {
+    color: var(--text-muted);
+}
+
+[data-theme="dark"] #user-tools a {
+    color: var(--link-color);
+    border-bottom: 1px solid transparent;
+}
+
+[data-theme="dark"] #user-tools a:hover {
+    border-bottom-color: var(--link-color);
+}
+
+/* Navegação e breadcrumbs */
+[data-theme="dark"] .breadcrumbs {
+    background: var(--secondary-bg);
+    border-bottom: 1px solid var(--border-color);
+    color: var(--text-muted);
+}
+
+[data-theme="dark"] .breadcrumbs a {
+    color: var(--link-color);
+}
+
+/* Links */
+[data-theme="dark"] a:link,
+[data-theme="dark"] a:visited {
+    color: var(--link-color);
+}
+
+[data-theme="dark"] a:hover {
+    color: var(--text-color);
+}
+
+/* Seleção de texto */
+[data-theme="dark"] ::selection {
+    background: var(--link-color);
+    color: var(--bg-color);
+}
+
+/* Scrollbar */
+[data-theme="dark"] ::-webkit-scrollbar {
+    width: 14px;
+    height: 14px;
+}
+
+[data-theme="dark"] ::-webkit-scrollbar-track {
+    background: var(--bg-color);
+}
+
+[data-theme="dark"] ::-webkit-scrollbar-thumb {
+    background: var(--secondary-bg);
+    border: 3px solid var(--bg-color);
+    border-radius: 7px;
+}
+
+[data-theme="dark"] ::-webkit-scrollbar-thumb:hover {
+    background: var(--hover-bg);
+}

@@ -1,0 +1,140 @@
+/* Importa as variáveis do tema */
+@import 'variables.css';
+
+/* Formulários e campos */
+[data-theme="dark"] .module {
+    background: var(--secondary-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    box-shadow: var(--shadow-sm);
+}
+
+[data-theme="dark"] .module h2 {
+    background: var(--header-bg);
+    color: var(--text-color);
+    border-bottom: 1px solid var(--border-color);
+    padding: 12px 15px;
+    margin: 0;
+    border-radius: 6px 6px 0 0;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Campos de formulário */
+[data-theme="dark"] .form-row {
+    border-bottom: none;
+    padding: 15px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+[data-theme="dark"] .field-box {
+    background: var(--bg-color);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 15px;
+    flex: 1 1 300px;
+}
+
+/* Inputs */
+[data-theme="dark"] input[type="text"],
+[data-theme="dark"] input[type="password"],
+[data-theme="dark"] input[type="email"],
+[data-theme="dark"] input[type="number"],
+[data-theme="dark"] input[type="tel"],
+[data-theme="dark"] input[type="url"],
+[data-theme="dark"] textarea,
+[data-theme="dark"] select,
+[data-theme="dark"] .vTextField {
+    background: var(--input-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    color: var(--text-color);
+    padding: 8px 12px;
+    width: 100%;
+    transition: all 0.2s ease;
+}
+
+[data-theme="dark"] input:focus,
+[data-theme="dark"] textarea:focus,
+[data-theme="dark"] select:focus {
+    border-color: var(--border-hover);
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(88, 166, 255, 0.2);
+}
+
+/* Labels */
+[data-theme="dark"] label {
+    color: var(--text-color);
+    font-weight: 500;
+    margin-bottom: 8px;
+    display: block;
+}
+
+[data-theme="dark"] .required label {
+    font-weight: 600;
+}
+
+/* Texto de ajuda */
+[data-theme="dark"] .help {
+    color: var(--text-muted);
+    font-size: 13px;
+    margin-top: 4px;
+}
+
+/* Mensagens de erro */
+[data-theme="dark"] .errornote,
+[data-theme="dark"] .errorlist {
+    background: var(--error-bg);
+    color: var(--error-color);
+    border: 1px solid var(--error-color);
+    border-radius: 6px;
+    padding: 10px 12px;
+    margin: 5px 0;
+}
+
+/* Botões e ações */
+[data-theme="dark"] .submit-row {
+    background: var(--secondary-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 15px;
+    margin: 20px 0;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+[data-theme="dark"] .button,
+[data-theme="dark"] input[type="submit"],
+[data-theme="dark"] .submit-row input {
+    background: var(--primary-button);
+    color: var(--text-color);
+    border: none;
+    border-radius: 6px;
+    padding: 8px 16px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+[data-theme="dark"] .button:hover,
+[data-theme="dark"] input[type="submit"]:hover,
+[data-theme="dark"] .submit-row input:hover {
+    background: var(--primary-button-hover);
+}
+
+[data-theme="dark"] .deletelink-box a.deletelink {
+    background: var(--delete-button);
+}
+
+[data-theme="dark"] .deletelink-box a.deletelink:hover {
+    background: var(--delete-button-hover);
+}
+
+/* Checkboxes e Radios */
+[data-theme="dark"] input[type="checkbox"],
+[data-theme="dark"] input[type="radio"] {
+    accent-color: var(--primary-button);
+}

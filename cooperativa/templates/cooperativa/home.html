@@ -1,0 +1,35 @@
+{% extends "admin/base_site.html" %}
+{% load static %}
+
+{% block content %}
+<div id="content-main">
+    <h1>CoopElos - Dashboard</h1>
+    
+    <div class="module">
+        <h2>Estatísticas Gerais</h2>
+        <table>
+            <tr>
+                <th>Total de Cooperados</th>
+                <td>{{ total_cooperados }}</td>
+            </tr>
+            <tr>
+                <th>Cooperados Ativos</th>
+                <td>{{ cooperados_ativos }}</td>
+            </tr>
+            <tr>
+                <th>Cooperados Inadimplentes</th>
+                <td>{{ cooperados_inadimplentes }}</td>
+            </tr>
+        </table>
+    </div>
+
+    <div class="module">
+        <h2>Atividades Profissionais</h2>
+        <ul>
+        {% for atividade in atividades %}
+            <li>{{ atividade.nome }} ({{ atividade.codigo }})</li>
+        {% endfor %}
+        </ul>
+    </div>
+</div>
+{% endblock %}

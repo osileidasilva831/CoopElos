@@ -1,0 +1,113 @@
+{% extends "admin/change_form.html" %}
+{% load i18n admin_urls static admin_modify %}
+
+{% block extrastyle %}
+{{ block.super }}
+<link rel="stylesheet" type="text/css" href="{% static 'admin/css/dark-mode/index.css' %}">
+{% endblock %}
+
+{% block content %}
+<div id="content-main">
+    {% block object-tools %}{% endblock %}
+    <form {% if has_file_field %}enctype="multipart/form-data" {% endif %}action="{{ form_url }}" method="post" id="{{ opts.model_name }}_form" novalidate>{% csrf_token %}{% block form_top %}{% endblock %}
+
+    {% if errors %}
+        <p class="errornote">
+        {% blocktranslate count counter=errors|length %}Please correct the error below.{% plural %}Please correct the errors below.{% endblocktranslate %}
+        </p>
+        {{ adminform.form.non_field_errors }}
+    {% endif %}
+
+    {% for fieldset in adminform %}
+        <fieldset class="module aligned {{ fieldset.classes }}">
+            {% if fieldset.name %}<h2>{{ fieldset.name }}</h2>{% endif %}
+            {% if fieldset.description %}
+                <div class="description">{{ fieldset.description }}</div>
+            {% endif %}
+            {% for line in fieldset %}
+                {% with count=line.fields|length %}
+                <div class="form-row{% if count == 1 and line.errors %} errors{% endif %}">
+                    {% for field in line %}
+                        <div class="field-box{% if field.field.name %} field-{{ field.field.name }}{% endif %}">
+                            {% if field.is_checkbox %}
+                                {{ field.field }}{{ field.label_tag }}
+                            {% else %}
+                                {{ field.label_tag }}
+                                {{ field.field }}
+                            {% endif %}
+                            {% if field.field.help_text %}
+                                <div class="help">{{ field.field.help_text|safe }}</div>
+                            {% endif %}
+                            {% for error in field.field.errors %}
+                                <div class="error">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+                    {% endfor %}
+                </div>
+                {% endwith %}
+            {% endfor %}
+        </fieldset>
+    {% endfor %}
+
+    {% block after_field_sets %}{% endblock %}
+    {% block submit_buttons_bottom %}{% submit_row %}{% endblock %}
+    </form>
+</div>
+{% endblock %}
+
+{% block extrahead %}
+{{ block.super }}
+<script>
+  // Função para definir o tema
+  function setTheme(themeName) {
+    document.documentElement.setAttribute('data-theme', themeName);
+    localStorage.setItem('theme', themeName);
+  }
+
+  // Função para alternar o tema
+  function toggleTheme() {
+    if (localStorage.getItem('theme') === 'dark') {
+      setTheme('light');
+    } else {
+      setTheme('dark');
+    }
+  }
+
+  // Carregar tema preferido
+  document.addEventListener('DOMContentLoaded', function() {
+    // Forçar tema escuro
+    setTheme('dark');
+
+    // Adicionar botão de alternar tema
+    const header = document.querySelector('#header');
+    if (header) {
+      const themeToggle = document.createElement('button');
+      themeToggle.innerHTML = '🌓';
+      themeToggle.style.cssText = 'position: absolute; right: 20px; top: 50%; transform: translateY(-50%); background: transparent; border: none; font-size: 20px; cursor: pointer; color: var(--text-color);';
+      themeToggle.onclick = toggleTheme;
+      header.style.position = 'relative';
+      header.appendChild(themeToggle);
+    }
+
+    // Prevent form submission on Enter key
+    document.querySelector('form').addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') {
+        var tag = e.target.tagName.toLowerCase();
+        var type = e.target.type ? e.target.type.toLowerCase() : '';
+        if (tag === 'textarea') return;
+        if (type === 'submit' || type === 'button') return;
+        e.preventDefault();
+        
+        // Move to next field
+        var inputs = Array.from(document.querySelectorAll('input:not([type="hidden"]), select, textarea')).filter(function(el) {
+          return !el.disabled && el.offsetParent !== null;
+        });
+        var idx = inputs.indexOf(e.target);
+        if (idx > -1 && idx < inputs.length - 1) {
+          inputs[idx + 1].focus();
+        }
+      }
+    });
+  });
+</script>
+{% endblock %}

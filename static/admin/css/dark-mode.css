@@ -1,0 +1,130 @@
+/* Dark mode específico para o admin do Django */
+[data-theme="dark"] {
+    color-scheme: dark;
+}
+
+/* Reset geral para modo escuro */
+[data-theme="dark"] body,
+[data-theme="dark"] #container,
+[data-theme="dark"] #main,
+[data-theme="dark"] #content,
+[data-theme="dark"] #content-main {
+    background: var(--bg-color) !important;
+    color: var(--text-color) !important;
+}
+
+/* Cabeçalhos e navegação */
+[data-theme="dark"] .breadcrumbs {
+    background: var(--secondary-bg) !important;
+    color: var(--text-color) !important;
+    border-bottom: 1px solid var(--border-color) !important;
+}
+
+/* Fieldsets e módulos */
+[data-theme="dark"] .module {
+    background: var(--secondary-bg) !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: 4px !important;
+}
+
+[data-theme="dark"] .module h2 {
+    background: var(--header-bg) !important;
+    color: var(--text-color) !important;
+    border-bottom: 1px solid var(--border-color) !important;
+}
+
+/* Campos de formulário */
+[data-theme="dark"] .form-row {
+    background: transparent !important;
+}
+
+[data-theme="dark"] .field-box {
+    background: var(--secondary-bg) !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: 4px !important;
+    padding: 15px !important;
+}
+
+[data-theme="dark"] input[type="text"],
+[data-theme="dark"] input[type="password"],
+[data-theme="dark"] input[type="email"],
+[data-theme="dark"] input[type="number"],
+[data-theme="dark"] input[type="tel"],
+[data-theme="dark"] input[type="url"],
+[data-theme="dark"] textarea,
+[data-theme="dark"] select,
+[data-theme="dark"] .vTextField {
+    background: var(--input-bg) !important;
+    border: 1px solid var(--input-border) !important;
+    color: var(--input-text) !important;
+    border-radius: 4px !important;
+}
+
+/* Labels e textos */
+[data-theme="dark"] label {
+    color: var(--text-color) !important;
+}
+
+[data-theme="dark"] .help {
+    color: var(--text-color) !important;
+    opacity: 0.7 !important;
+}
+
+/* Botões e ações */
+[data-theme="dark"] .submit-row {
+    background: var(--secondary-bg) !important;
+    border: 1px solid var(--border-color) !important;
+}
+
+[data-theme="dark"] .button,
+[data-theme="dark"] input[type="submit"],
+[data-theme="dark"] .submit-row input {
+    background: var(--primary-color) !important;
+    color: var(--button-text) !important;
+    border: none !important;
+}
+
+[data-theme="dark"] .button:hover,
+[data-theme="dark"] input[type="submit"]:hover,
+[data-theme="dark"] .submit-row input:hover {
+    background: var(--primary-hover) !important;
+}
+
+/* Mensagens e erros */
+[data-theme="dark"] .errornote {
+    background: var(--error-bg) !important;
+    color: var(--error-color) !important;
+    border: 1px solid var(--error-color) !important;
+}
+
+[data-theme="dark"] .errorlist {
+    background: var(--error-bg) !important;
+    color: var(--error-color) !important;
+    border: 1px solid var(--error-color) !important;
+}
+
+/* Campos específicos */
+[data-theme="dark"] .field-Nome_do_Cooperado,
+[data-theme="dark"] .field-RG,
+[data-theme="dark"] .field-CPF_Cooperado,
+[data-theme="dark"] .field-Nascimento {
+    background: var(--secondary-bg) !important;
+}
+
+/* Grupos de campos */
+[data-theme="dark"] .inline-group {
+    background: var(--secondary-bg) !important;
+    border: 1px solid var(--border-color) !important;
+}
+
+/* Links */
+[data-theme="dark"] a:link,
+[data-theme="dark"] a:visited {
+    color: var(--link-color) !important;
+}
+
+/* Seleção */
+[data-theme="dark"] ::selection {
+    background: var(--link-color) !important;
+    color: var(--bg-color) !important;
+}

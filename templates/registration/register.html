@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% block content %}
+<!DOCTYPE html>
+<html class="dark" lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Crie sua Conta - CoopElos</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<style>
+.form-input {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+}
+</style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display">
+<div class="relative flex min-h-screen w-full flex-col items-center justify-center bg-background-light dark:bg-background-dark p-4 sm:p-6 lg:p-8">
+<div class="w-full max-w-md space-y-8">
+<!-- Logo and Header -->
+<div class="flex flex-col items-center text-center">
+<div class="inline-flex h-16 w-16 items-center justify-center rounded-full bg-primary/20 mb-4">
+<span class="material-symbols-outlined text-primary text-4xl">
+health_and_safety
+</span>
+</div>
+<h1 class="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">Crie sua Conta</h1>
+<p class="mt-2 text-sm text-slate-600 dark:text-slate-400">Preencha os campos abaixo para se registrar.</p>
+</div>
+<!-- Form Container -->
+<form method="post" class="space-y-6">
+{% csrf_token %}
+<!-- Nome Completo -->
+<div class="flex flex-col">
+<label class="pb-2 text-sm font-medium text-slate-700 dark:text-slate-300" for="full-name">Nome Completo</label>
+<div class="relative flex w-full items-center">
+<span class="material-symbols-outlined absolute left-3 text-slate-400 dark:text-slate-500">
+person
+</span>
+<input class="form-input h-12 w-full rounded-lg border border-slate-300 bg-white dark:border-slate-700 dark:bg-slate-900/50 py-2 pl-10 pr-4 text-slate-900 placeholder:text-slate-400 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/50 dark:text-white dark:placeholder:text-slate-500" id="full-name" name="full_name" placeholder="Digite seu nome completo" type="text" required />
+</div>
+</div>
+<!-- E-mail -->
+<div class="flex flex-col">
+<label class="pb-2 text-sm font-medium text-slate-700 dark:text-slate-300" for="email">E-mail</label>
+<div class="relative flex w-full items-center">
+<span class="material-symbols-outlined absolute left-3 text-slate-400 dark:text-slate-500">
+email
+</span>
+<input class="form-input h-12 w-full rounded-lg border border-slate-300 bg-white dark:border-slate-700 dark:bg-slate-900/50 py-2 pl-10 pr-4 text-slate-900 placeholder:text-slate-400 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/50 dark:text-white dark:placeholder:text-slate-500" id="email" name="email" placeholder="Digite seu e-mail" type="email" required />
+</div>
+</div>
+<!-- Código de Cooperado -->
+<div class="flex flex-col">
+<label class="pb-2 text-sm font-medium text-slate-700 dark:text-slate-300" for="coop-code">Código de Cooperado</label>
+<div class="relative flex w-full items-center">
+<span class="material-symbols-outlined absolute left-3 text-slate-400 dark:text-slate-500">
+badge
+</span>
+<input class="form-input h-12 w-full rounded-lg border border-slate-300 bg-white dark:border-slate-700 dark:bg-slate-900/50 py-2 pl-10 pr-4 text-slate-900 placeholder:text-slate-400 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/50 dark:text-white dark:placeholder:text-slate-500" id="coop-code" name="coop_code" placeholder="Digite seu código" type="text" required />
+</div>
+</div>
+<!-- Senha -->
+<div class="flex flex-col">
+<label class="pb-2 text-sm font-medium text-slate-700 dark:text-slate-300" for="password">Senha</label>
+<div class="relative flex w-full items-center">
+<span class="material-symbols-outlined absolute left-3 text-slate-400 dark:text-slate-500">
+lock
+</span>
+<input class="form-input h-12 w-full rounded-lg border border-slate-300 bg-white dark:border-slate-700 dark:bg-slate-900/50 py-2 pl-10 pr-4 text-slate-900 placeholder:text-slate-400 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/50 dark:text-white dark:placeholder:text-slate-500" id="password" name="password" placeholder="Crie uma senha forte" type="password" required />
+</div>
+</div>
+<!-- Confirmar Senha -->
+<div class="flex flex-col">
+<label class="pb-2 text-sm font-medium text-slate-700 dark:text-slate-300" for="confirm-password">Confirmar Senha</label>
+<div class="relative flex w-full items-center">
+<span class="material-symbols-outlined absolute left-3 text-slate-400 dark:text-slate-500">
+lock
+</span>
+<input class="form-input h-12 w-full rounded-lg border border-slate-300 bg-white dark:border-slate-700 dark:bg-slate-900/50 py-2 pl-10 pr-4 text-slate-900 placeholder:text-slate-400 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/50 dark:text-white dark:placeholder:text-slate-500" id="confirm-password" name="confirm_password" placeholder="Confirme sua senha" type="password" required />
+</div>
+</div>
+<!-- Botão Registrar -->
+<div class="pt-2">
+<button class="flex h-12 w-full items-center justify-center rounded-lg bg-primary px-6 text-base font-semibold text-background-dark transition-colors hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 dark:focus:ring-offset-background-dark">
+Registrar
+</button>
+</div>
+</form>
+<!-- Link para Login -->
+<div class="text-center">
+<p class="text-sm text-slate-600 dark:text-slate-400">
+Já tenho conta? 
+<a class="font-medium text-primary hover:underline focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 dark:focus:ring-offset-background-dark rounded-sm" href="{% url 'login' %}">
+Voltar ao Login
+</a>
+</p>
+</div>
+</div>
+</div>
+</body>
+</html>
+{% endblock %}

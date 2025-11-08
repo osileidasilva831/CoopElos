@@ -1,0 +1,124 @@
+/* Importa as variáveis do tema */
+@import 'variables.css';
+
+/* Listagem principal */
+[data-theme="dark"] #changelist {
+    background: var(--secondary-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+}
+
+/* Cabeçalho da listagem */
+[data-theme="dark"] #changelist .actions {
+    background: var(--header-bg);
+    border-bottom: 1px solid var(--border-color);
+    padding: 15px;
+}
+
+/* Tabelas */
+[data-theme="dark"] #changelist table {
+    background: var(--secondary-bg);
+    border: none;
+}
+
+[data-theme="dark"] #changelist table thead th {
+    background: var(--header-bg);
+    border-bottom: 1px solid var(--border-color);
+    color: var(--text-color);
+    padding: 12px 15px;
+}
+
+[data-theme="dark"] #changelist table tbody tr {
+    border-bottom: 1px solid var(--border-color);
+}
+
+[data-theme="dark"] #changelist table tbody tr:nth-child(odd) {
+    background: var(--bg-color);
+}
+
+[data-theme="dark"] #changelist table tbody tr:hover {
+    background: var(--hover-bg);
+}
+
+[data-theme="dark"] #changelist table tbody td {
+    padding: 12px 15px;
+}
+
+/* Status na listagem */
+[data-theme="dark"] .field-status .status-active,
+[data-theme="dark"] .field-status .status-ativo {
+    color: var(--active-color);
+    font-weight: 600;
+}
+
+[data-theme="dark"] .field-status .status-pending,
+[data-theme="dark"] .field-status .status-pendente {
+    color: var(--pending-color);
+    font-weight: 600;
+}
+
+/* Filtros */
+[data-theme="dark"] #changelist-filter {
+    background: var(--secondary-bg);
+    border-left: 1px solid var(--border-color);
+    padding: 15px;
+}
+
+[data-theme="dark"] #changelist-filter h2 {
+    background: var(--header-bg);
+    border-radius: 6px;
+    padding: 10px 15px;
+    margin-bottom: 15px;
+    color: var(--text-color);
+}
+
+[data-theme="dark"] #changelist-filter h3 {
+    color: var(--text-color);
+    font-weight: 600;
+    margin: 15px 0 10px;
+}
+
+[data-theme="dark"] #changelist-filter ul {
+    margin-left: 0;
+    padding-left: 0;
+}
+
+[data-theme="dark"] #changelist-filter li {
+    list-style: none;
+    margin: 5px 0;
+}
+
+[data-theme="dark"] #changelist-filter li.selected {
+    font-weight: 600;
+}
+
+[data-theme="dark"] #changelist-filter li.selected a {
+    color: var(--active-color);
+}
+
+/* Paginação */
+[data-theme="dark"] .paginator {
+    background: var(--secondary-bg);
+    border-top: 1px solid var(--border-color);
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+[data-theme="dark"] .paginator .this-page {
+    background: var(--primary-button);
+    color: var(--text-color);
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-weight: 600;
+}
+
+/* Ações em lote */
+[data-theme="dark"] .actions select {
+    background: var(--input-bg);
+    border: 1px solid var(--border-color);
+    color: var(--text-color);
+    border-radius: 4px;
+    padding: 5px 10px;
+}

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-br" id="html-root">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coop Elos</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        // Função para alternar dark/light mode
+        function toggleDarkMode() {
+            const html = document.getElementById('html-root');
+            html.classList.toggle('dark');
+            // Salva a escolha do usuário
+            if (html.classList.contains('dark')) {
+                localStorage.setItem('theme', 'dark');
+            } else {
+                localStorage.setItem('theme', 'light');
+            }
+        }
+        // Aplica o tema salvo ao carregar
+        window.onload = function() {
+            const html = document.getElementById('html-root');
+            const theme = localStorage.getItem('theme');
+            if (theme === 'dark') {
+                html.classList.add('dark');
+            } else {
+                html.classList.remove('dark');
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-100 dark:bg-gray-900">
+    <nav class="bg-indigo-600 dark:bg-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <span class="text-white font-bold text-xl">Coop Elos</span>
+                    </div>
+                </div>
+                <div class="flex items-center gap-4">
+                    <button onclick="toggleDarkMode()" class="bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200 px-3 py-2 rounded-md text-sm font-medium">
+                        Alternar tema
+                    </button>
+                    {% if user.is_authenticated %}
+                    <span class="text-white mr-4">{{ user.username }}</span>
+                    <a href="{% url 'logout' %}" class="bg-indigo-700 dark:bg-indigo-900 text-white px-3 py-2 rounded-md text-sm font-medium">Sair</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container mx-auto mt-4 px-4">
+        {% block content %}
+        {% endblock %}
+    </main>
+    <!-- Bloqueia submit do formulário ao pressionar Enter em campos de input (exceto textarea e submit button) -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            document.querySelectorAll('form').forEach(function(form) {
+                form.addEventListener('keydown', function(e) {
+                    // Se pressionou Enter em um input (mas não em textarea ou botão submit)
+                    if (e.key === 'Enter') {
+                        var tag = e.target.tagName.toLowerCase();
+                        var type = e.target.type ? e.target.type.toLowerCase() : '';
+                        if (tag === 'textarea') return; // permite Enter em textarea
+                        if (type === 'submit' || type === 'button') return; // permite Enter em botões
+                        // Se for input, previne submit
+                        if (tag === 'input' || tag === 'select') {
+                            e.preventDefault();
+                            // Opcional: move para o próximo campo
+                            var inputs = Array.from(form.querySelectorAll('input, select, textarea')).filter(function(el) {
+                                return !el.disabled && el.type !== 'hidden' && el.offsetParent !== null;
+                            });
+                            var idx = inputs.indexOf(e.target);
+                            if (idx > -1 && idx < inputs.length - 1) {
+                                inputs[idx + 1].focus();
+                            }
+                        }
+                    }
+                });
+            });
+        });
+    </script>
+    <!-- Input mask library (Inputmask) and initialization for data-mask attributes -->
+    <script src="https://cdn.jsdelivr.net/npm/inputmask@5.0.8/dist/inputmask.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Select all inputs that have a data-mask attribute
+            var masked = document.querySelectorAll('[data-mask]');
+            masked.forEach(function (el) {
+                var maskType = el.getAttribute('data-mask');
+                try {
+                    if (maskType === 'phone-br') {
+                        // Accept both mobile and landline formats
+                        Inputmask({ mask: ['(99) 99999-9999', '(99) 9999-9999'], keepStatic: true }).mask(el);
+                    } else if (maskType === 'phone-br-landline') {
+                        Inputmask({ mask: '(99) 9999-9999' }).mask(el);
+                    } else if (maskType === 'cpf') {
+                        Inputmask({ mask: '999.999.999-99' }).mask(el);
+                    } else if (maskType === 'cep') {
+                        Inputmask({ mask: '99999-999' }).mask(el);
+                    } else {
+                        // If a raw mask pattern was provided in the attribute, use it
+                        if (maskType && maskType.indexOf('mask:') === 0) {
+                            var pattern = maskType.split(':')[1];
+                            Inputmask({ mask: pattern }).mask(el);
+                        }
+                    }
+                } catch (err) {
+                    // If Inputmask isn't available or fails, silently continue
+                    console.warn('Inputmask not applied to', el, err);
+                }
+            });
+        });
+    </script>
+</body>
+</html>

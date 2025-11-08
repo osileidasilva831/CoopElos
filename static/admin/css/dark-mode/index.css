@@ -1,0 +1,5 @@
+/* Dark Mode para Django Admin */
+@import 'variables.css';
+@import 'base.css';
+@import 'forms.css';
+@import 'list.css';

@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block content %}
+<!DOCTYPE html>
+<html class="dark" lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Login - CRM Cooperativa</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+{% block extrastyle %}
+{{ block.super }}
+<link rel="stylesheet" type="text/css" href="{% static 'css/dark-mode/index.css' %}">
+{% endblock %}
+</head>
+<body class="font-display">
+<div class="relative flex min-h-screen w-full flex-col bg-background-light dark:bg-background-dark group/design-root overflow-x-hidden text-white transition-colors duration-300">
+<div class="absolute top-6 right-6">
+<button class="flex items-center justify-center w-10 h-10 rounded-full bg-gray-200/50 dark:bg-white/10 text-white">
+<span class="material-symbols-outlined">dark_mode</span>
+</button>
+</div>
+<div class="layout-container flex h-full grow flex-col">
+<div class="flex flex-1 items-center justify-center p-4 sm:p-6 lg:p-8">
+<div class="layout-content-container flex flex-col w-full max-w-md flex-1">
+<div class="flex justify-center mb-8">
+<img alt="Logo da Cooperativa de Saúde" class="h-16 w-auto" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDFS88qreCi0JkSINnZ96TJUxp0lEAptRoNq9YbZxUiZNWvW_V6Rjfs1-DDGLSe5jncgIeVXPpZpcV4WjMn0OTxtW7sAC2rMvnyLx5-Ua748nD355s_0eTgjTwHQYTlsplxS-bC7Nm5ZSR7W3OlcLqB-Q-f43L2Pu18WkymZAnm3JMphODVuYrxL9LE8Na1PFBIz_n4qUea0a4QqioYoOI-A4TWmlXiJVB9YM7iW7glw_6t9-uSxyV6zYMKHCZ5HQp_56-76ArYBsJz"/>
+</div>
+<div class="w-full bg-white dark:bg-[#1C2433] p-8 sm:p-10 rounded-xl shadow-lg dark:shadow-2xl dark:shadow-black/20">
+<div class="text-center mb-8">
+<h1 class="text-2xl font-bold tracking-tight">Acesse sua Conta</h1>
+<p class="text-sm mt-2">Bem-vindo de volta! Insira suas credenciais.</p>
+</div>
+<form class="flex flex-col gap-5" method="post">
+{% csrf_token %}
+<div class="flex flex-col gap-1.5">
+<label class="text-sm font-medium" for="username">Usuário ou E-mail</label>
+<div class="relative flex w-full items-center">
+<span class="material-symbols-outlined absolute left-3.5 pointer-events-none">person</span>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-800 focus:border-primary h-12 placeholder:text-gray-400 dark:placeholder:text-gray-500 pl-10 pr-4 py-3 text-base font-normal leading-normal transition-all duration-200" id="username" name="username" placeholder="Digite seu usuário ou e-mail" type="text" required />
+</div>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="text-sm font-medium" for="password">Senha</label>
+<div class="relative flex w-full items-center">
+<span class="material-symbols-outlined absolute left-3.5 pointer-events-none">lock</span>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-800 focus:border-primary h-12 placeholder:text-gray-400 dark:placeholder:text-gray-500 pl-10 pr-10 py-3 text-base font-normal leading-normal transition-all duration-200" id="password" name="password" placeholder="Digite sua senha" type="password" required />
+<button class="absolute right-3.5" type="button">
+<span class="material-symbols-outlined">visibility</span>
+</button>
+</div>
+<a class="text-sm text-primary hover:underline text-right mt-1" href="{% url 'password_reset' %}">Esqueci minha senha</a>
+</div>
+<button class="flex w-full items-center justify-center rounded-lg bg-primary h-12 px-6 text-base font-semibold text-white shadow-sm hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-200 mt-4" type="submit">Entrar</button>
+</form>
+<div class="mt-8 text-center">
+<p class="text-sm">Ainda não tem acesso? <a class="font-medium text-primary hover:underline" href="#">Crie sua conta</a></p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>
+{% endblock %}

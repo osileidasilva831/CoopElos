@@ -1,0 +1,47 @@
+/* Variáveis do tema escuro */
+:root[data-theme="dark"] {
+    /* Cores de fundo */
+    --bg-color: #0d1117;
+    --secondary-bg: #161b22;
+    --header-bg: #21262d;
+    --hover-bg: #1f6feb;
+    --input-bg: #21262d;
+    --module-bg: #161b22;
+    --module-header-bg: #21262d;
+    
+    /* Cores de borda */
+    --border-color: #30363d;
+    --border-hover: #58a6ff;
+    --module-border: #30363d;
+    
+    /* Cores de texto */
+    --text-color: #c9d1d9;
+    --text-muted: #8b949e;
+    --link-color: #58a6ff;
+    --header-text: #c9d1d9;
+    
+    /* Cores de estado */
+    --active-color: #388bfd;
+    --pending-color: #f0883e;
+    --error-color: #f85149;
+    --error-bg: #3d1616;
+    --success-color: #238636;
+    
+    /* Cores de botões */
+    --primary-button: #238636;
+    --primary-button-hover: #2ea043;
+    --delete-button: #da3633;
+    --delete-button-hover: #b62825;
+    
+    /* Sombras */
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.5);
+    --shadow-md: 0 4px 6px rgba(0,0,0,0.5);
+    
+    /* Form e Input */
+    --input-text: #c9d1d9;
+    --input-placeholder: #8b949e;
+    --input-border: #30363d;
+    --input-focus-border: #58a6ff;
+    
+    color-scheme: dark;
+}

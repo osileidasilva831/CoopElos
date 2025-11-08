@@ -1,0 +1,161 @@
+
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip setuptools wheel
+    "Atualize as ferramentas básicas do Python no ambiente:"
+pip install django djangorestframework python-dotenv
+    django: framework principal para criar o site/sistema
+    djangorestframework: facilita criar APIs (para comunicação entre sistemas e apps)
+    python-dotenv: ajuda a guardar configurações importantes em arquivos separados (como senhas e chaves)
+pip freeze > requirements.txt
+django-admin startproject coop_elos_project .
+python manage.py startapp cooperativa
+
+
+Resumo do escopo (o que está explícito)
+Usuários: pessoas (cooperados) que se cadastram; profissões variadas (médicos, enfermeiros, segurança, limpeza, etc.).
+Fluxo principal:
+Cooperados se cadastram e mantêm cadastro ativo via contribuições mensais.
+Cooperados entram em uma lista de espera para atuar em hospitais credenciados.
+Quando surgem vagas, cooperados são contratados conforme necessidade.
+Elementos implícitos mencionados: credenciamento de hospitais, pagamento de contribuição mensal, lista de espera/fila.
+Pontos de atenção / lacunas importantes
+Pagamentos e assinaturas
+
+Falta definir: processador de pagamento (gateway), meios aceitos (cartão, boleto, 
+transferência), fluxo de cobrança recorrente, tratamento de falhas (cobrança recusada),
+ reembolsos, conciliação.
+Decidir regras: o cooperado perde prioridade ao falhar na contribuição? Existe período 
+de carência/grace period? Qual a política de reativação?
+Verificação de qualificações e documentos
+
+É necessário validar credenciais (CRM, COREN, cursos, certificados, antecedentes)?
+Como será o upload, storage (criptografado?), e expiração de documentos (ex.: vacina, 
+CRC)?
+Processos humanos ou automáticos de verificação? Logs de auditoria e histórico de 
+validações.
+Regras da lista de espera / priorização
+
+Critérios de ordenação: tempo de cadastro, pontuação por atividade, especialidade, 
+localização, disponibilidade, pontualidade nas contribuições?
+Regras para quando múltiplos hospitais querem o mesmo cooperado (locking/concorrência).
+Promoções manuais (admin pode mover alguém para o topo?) e histórico de movimentações.
+Contratações e gestão de vagas
+
+Modelo de vaga: horário (turno), data, local, duração, remuneração, requisitos 
+obrigatórios.
+Formalização do contrato: gera documento? assinaturas? retenção para impostos?
+Status da vaga (aberta, preenchida, cancelada) e reconciliação financeira posterior.
+Integração com hospitais / entidades externas
+
+Como os hospitais publicam vagas? Portal/hub? API? Permissões específicas?
+Compartilhamento de dados: quais campos são visíveis ao hospital (apenas nome e contato? documentos?) — pensar em consentimento.
+Privacidade e conformidade (LGPD)
+
+Definir base legal para processamento, avisos de privacidade, consentimento para 
+compartilhamento com hospitais.
+Retenção de dados (quando deletar), direito de acesso, correção e exclusão.
+Logs de acesso e propósito do processamento.
+Segurança
+
+Armazenamento seguro de dados sensíveis (documentos, CPFs, dados bancários).
+Proteção contra fraudes (vários cadastros por mesma pessoa).
+Autenticação (2FA?), roles/permissions para admins e hospitais.
+Modelagem de dados e validações
+
+Campos obrigatórios no cadastro (nome, CPF/CNPJ, profissão, registro profissional 
+e validade, contato, endereço).
+Tratamento de dados duplicados e normalização (telefone, e-mail).
+Histórico de contribuições e comprovantes (auditável).
+Operação e contabilidade
+
+Relatórios para conciliação financeira, emissão de recibos, controladoria.
+Como serão tratadas taxas administrativas (se houver) e repasses?
+Aspectos legais / trabalhistas / seguros
+
+Cooperativa precisa de contratos que definam regime (cooperação, 
+não vínculo empregatício).
+Cobertura de seguro/risco ao atuar em hospitais; quem é responsável por 
+responsabilidade civil?
+UX / acessibilidade / multi-dispositivo
+
+Fluxos mobile-first: muitos usuários podem acessar via celular.
+Interface clara para pagamentos e para acompanhar status na fila.
+Idioma/localização se aplicável.
+Notificações e comunicações
+
+Tipos: e-mail, SMS, push. Preferências do usuário e opt-in.
+Mensagens críticas: atraso na contribuição, chamada para vaga, documentos expirando.
+Escalabilidade e disponibilidade
+
+Volume esperado (nº de cooperados, nº de hospitais). Backup/recuperação.
+SLA para sistema (ex.: durante convocação de vagas o sistema deve ter alta 
+disponibilidade).
+Testes e critérios de aceite
+
+Falta definir critérios objetivos (ex.: fluxo de cadastro + pagamento recorrente + 
+convocação = OK).
+Testes automáticos para cobranças recorrentes e conciliação.
+Modelos de dados iniciais sugeridos (resumo rápido)
+Cooperado: id, nome, cpf, data_nascimento, email, telefone, endereço, profissao_id, 
+registro_profissional, registro_validade, status (ativo/suspenso), data_cadastro.
+Profissão (ou Categoria): id, nome (médico, enfermeiro...), requisitos_minimos.
+Documento: id, cooperado_id, tipo, arquivo_path (armazenado seguro), validade, 
+verificado(bool), verificado_por, data_verificacao.
+Contribuição / Pagamento: id, cooperado_id, valor, data_vencimento, data_pagamento, 
+status, gateway_id, transacao_id.
+ListaEspera/Inscrição: id, cooperado_id, profissao_id, localizacao_preferida, 
+prioridade_score, data_inscricao, status.
+Hospital: id, nome, contato, credenciado(bool), dados_contrato.
+Vaga: id, hospital_id, profissao_id, turno, data_inicio, data_fim, remuneracao, status.
+Contrato/Alocação: id, vaga_id, cooperado_id, data_contratacao, data_fim, termos, 
+status.
+AuditLog: entidade, entidade_id, acao, usuario_id, timestamp, dados_antigos, 
+dados_novos.
+Notification / Preference: pref e histórico de notificações.
+Casos de borda críticos (exemplos)
+Pagamento recusado no dia da convocação — garantir que cooperado não seja chamado.
+Documento expirado durante alocação — como notificar hospital e cooperado.
+Dois hospitais tentam confirmar a mesma pessoa simultaneamente — 
+precisa de lock/atomicidade.
+Cooperado com múltiplos perfis (ex.: médico e agente de segurança) — 
+tratamento de múltiplas profissões.
+Reativação após longo período inativo — revalidação documental obrigatória?
+Critérios de aceite / fluxos exemplo (mínimos para MVP)
+Cadastro + upload de documentos + verificação manual/automática registrada.
+Contribuição mensal configurada no gateway e registro de pagamentos visível no painel 
+do cooperado.
+Entrada em lista de espera visível e ordenada por regra definida (ex.: data de 
+inscrição).
+Publicação de vaga por hospital e convocação (notificação) ao top-N da fila; 
+confirmação e criação de contrato de alocação.
+Painel administrativo para ver status de cooperados, pagamentos pendentes e vagas 
+abertas.
+Recomendações e próximos passos
+Clarificar regras de negócio essenciais:
+
+Política de elegibilidade (o que mantém o cooperado ativo).
+Regras de priorização na fila.
+Política de cobrança (grace period, suspensão, taxas).
+Escolher componentes técnicos críticos:
+
+Gateway de pagamento (ex.: PagSeguro, Pagar.me, Stripe), armazenamento de arquivos 
+(S3 compatível ou storage local criptografado).
+Mecanismo de fila/lock para evitar concorrência (ex.: transactional DB locks, Redis).
+Definir requisitos de conformidade e privacidade (LGPD) e preparar um rascunho de 
+Política de Privacidade/Consentimento.
+
+Esboçar ERD e endpoints da API para fluxos chave (cadastro, pagamento, vaga, 
+contratação).
+
+Priorizar um MVP mínimo com 3-5 histórias de usuário (cadastro + pagamento + fila + 
+vaga + contratação) e escrever critérios de aceite e testes automatizados.
+ 
+ Atualizações de escopo (decisões do time):
+ - Pagamentos serão feitos de forma física; o sistema não integrará gateways de pagamento. O papel do sistema é registrar/controlar os pagamentos (valor, data, comprovante, quem registrou).
+ - Cooperados que falharem ou atrasarem a contribuição serão marcados como inadimplentes no sistema.
+ - Não existe período de carência (grace period): um cooperado é considerado inadimplente imediatamente após o vencimento não pago.
+ - É necessário armazenar histórico e auditoria: quem registrou o pagamento, timestamps e eventuais observações/comprovantes.
+
+Criar testes críticos (unitários e integração) para cobrança recorrente e fluxo de 
+contratação concorrente.
